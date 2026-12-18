@@ -5,11 +5,13 @@ import json
 import math
 from copy import deepcopy
 
+import numpy as np
 import pytest
 from PIL import Image, ImageDraw
 from PIL.PngImagePlugin import PngInfo
 
 from assets.studio import check_continuity, run
+from assets.studio.continuity import edge_scores
 from assets.studio.retarget import KEY
 
 POINTS = [(154, 44), (175, 83), (183, 131), (85, 44), (68, 86), (59, 128)]
@@ -140,3 +142,27 @@ def test_nearby_corner_snap_and_preservation_of_heading():
     assert bound != coarse
     assert not record["meta"]["lost"]
     assert all(math.dist(a, b) < 0.035 for a, b in zip(bound, coarse))
+
+
+def test_flat_candidates_and_tied_edges_have_no_unique_winner():
+    patch = np.arange(21 * 21, dtype=np.float32).reshape((21, 21)) % 13
+    candidates = np.zeros((85, 85), dtype=np.float32)
+    assert np.all(edge_scores(candidates, patch) == -1)
+    candidates[10:31, 10:31] = 2 * patch + 100
+    candidates[45:66, 50:71] = 3 * patch + 5
+    scores = edge_scores(candidates, patch)
+    assert np.isfinite(scores).all()
+    assert scores[10, 10] == pytest.approx(1)
+    assert scores[45, 50] == pytest.approx(1)
+    assert scores[60, 0] == -1
+    assert np.all(edge_scores(candidates, np.zeros_like(patch)) == -1)
+
+
+@pytest.mark.parametrize("offset", [-10, 0, 10])
+def test_anchor_motion_independent_of_lighting(offset):
+    params = {"views": ["front", "front"], "anchors": {"front": {"edge": [0.375, 0.5]}}}
+    for background in (15, 75, 155, 205):
+        meta = run("inspect", params, [marks(bg=155), marks(offset, bg=background)])[0]["meta"]
+        anchor = meta["pairs"][0]["anchors"][0]
+        assert anchor["state"] == ("drift" if offset else "stable")
+        assert anchor["delta"] == pytest.approx([offset / 160, 0])

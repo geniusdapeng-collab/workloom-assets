@@ -36,6 +36,27 @@ def thresholds(params):
     }
 
 
+def edge_scores(candidates, template):
+    """Normalized correlation on bounded Sobel windows with explicit variance checks."""
+    kernel = template.astype(np.float64)
+    kernel -= kernel.mean()
+    pixels = candidates.astype(np.float64)
+    h, w = kernel.shape
+
+    def totals(values):
+        sums = np.pad(values.cumsum(axis=0).cumsum(axis=1), ((1, 0), (1, 0)))
+        return (sums[h:, w:] - sums[:-h, w:]) - (sums[h:, :-w] - sums[:-h, :-w])
+
+    # A uniform patch has no meaningful correlation, including as a runner-up.
+    variance_sum = totals(pixels * pixels) - totals(pixels) ** 2 / kernel.size
+    denominator = np.sqrt(np.maximum(0, variance_sum) * np.sum(kernel * kernel))
+    windows = np.lib.stride_tricks.sliding_window_view(pixels, kernel.shape)
+    dot = np.einsum("ijkl,kl->ij", windows, kernel)
+    scores = np.full_like(dot, -1.0)
+    np.divide(dot, denominator, out=scores, where=(variance_sum > 1e-6) & (denominator > 1e-6))
+    return scores.clip(-1, 1)
+
+
 def patches(source, target, anchors, limit):
     """Match contrast-insensitive edge templates. Ambiguous peaks require review."""
 
@@ -56,7 +77,7 @@ def patches(source, target, anchors, limit):
         template = a[t:d, left:r]
         sx, sy = max(0, left - 32), max(0, t - 32)
         candidates = b[sy : d + 32, sx : r + 32]
-        scores = cv2.matchTemplate(candidates, template, cv2.TM_CCOEFF_NORMED)
+        scores = edge_scores(candidates, template)
         _, best, _, (mx, my) = cv2.minMaxLoc(scores)
         scores[max(my - 2, 0) : my + 3, max(mx - 2, 0) : mx + 3] = -1
         reliable = float(template.std()) > 4 and best >= 0.56 and best - scores.max() > 0.035

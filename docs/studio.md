@@ -84,7 +84,7 @@
 | `pairs[].anchors` | 按机位填写 `{"anchors":{"front":{"门牌":[0.52,0.48]}}}`，在正面图的门牌周边以梯度模板搜索。局部位移大于归一化距离 `maxDrift`（默认 0.025）报告 `ANCHOR_DRIFT`。纹理不足或多个峰值接近，报告 `ANCHOR_UNCERTAIN` |
 | `worldChecks` 与 `worldStatus` | 后台从原始场景制作记录恢复机位矩阵，把基准世界锚点重投影到其它视角，比对坐标、几何摘要和锚点遗漏。场景结构、世界坐标或投影发生变化时标出异常。普通上传照片缺少相机基准时显示 `unavailable` |
 
-自行上传的照片应明确逐张填写 `views` 和 `times`，两者长度要与输入一致。服务端对带有原始机位和时段的场景记录提供缺省值。阈值供筛查，最终要由复核者核实朝向、遮挡、身份、真实性和适用范围。图像处理参见 [OpenCV 模板匹配](https://docs.opencv.org/3.4.2/df/dfb/group__imgproc__object.html)。
+自行上传的照片应明确逐张填写 `views` 和 `times`，两者长度要与输入一致。服务端对带有原始机位和时段的场景记录提供缺省值。阈值供筛查，最终要由复核者核实朝向、遮挡、身份、真实性和适用范围。锚点使用双精度归一化相关计算，剔除方差接近零的候选，避免平坦区域参与峰值比较。实现见 [NumPy 滑动窗口](https://numpy.org/doc/stable/reference/generated/numpy.lib.stride_tricks.sliding_window_view.html) 和 [OpenCV 模板匹配](https://docs.opencv.org/3.4.2/df/dfb/group__imgproc__object.html)。
 
 ### 人物定妆、动作与重放
 
