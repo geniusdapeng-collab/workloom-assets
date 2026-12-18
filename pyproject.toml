@@ -1,0 +1,21 @@
+[project]
+name = "workloom-assets"
+version = "0.1.0"
+description = "Independent digital asset production, governance and delivery"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+license = "Apache-2.0"
+dependencies = [
+  "fastapi>=0.115", "uvicorn>=0.30", "psycopg[binary,pool]>=3.2", "httpx>=0.28",
+  "pillow>=11", "numpy>=2", "opencv-python-headless>=4.10,<5",
+  "cryptography>=44", "pypdf>=6", "defusedxml>=0.7.1"
+]
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.12", "playwright>=1.50"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+[tool.ruff]
+line-length = 100
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

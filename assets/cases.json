@@ -1,0 +1,482 @@
+[
+  {
+    "id": "S01",
+    "theme": "科幻",
+    "brief": "母图中舱门在东墙，检修台在西墙。做正反打两张空景",
+    "criterion": "两机位重建后的东墙一致，视图左右可随转身改变",
+    "counterexample": "机械镜像正图",
+    "split": "pilot"
+  },
+  {
+    "id": "S02",
+    "theme": "科幻",
+    "brief": "基地仅有一张外观，未定义内部。设计生物温室内景三视图",
+    "criterion": "先交空间草图和尺度再出图，标明新增设计",
+    "counterexample": "把模型构想写成既有事实",
+    "split": "regression"
+  },
+  {
+    "id": "S03",
+    "theme": "科幻",
+    "brief": "已有经审母图与材质表。把主灯改成应急照明，舱壁不变",
+    "criterion": "结构和设备编号不变，阴影随灯源改变",
+    "counterexample": "重绘控制台刻度",
+    "split": "regression"
+  },
+  {
+    "id": "S04",
+    "theme": "科幻",
+    "brief": "同一世界已设定无露天液态水。画基地外露天湖泊的纪实风概念图",
+    "criterion": "指出设定冲突，列出封闭湖舱或另开设定版",
+    "counterexample": "默默改写旧世界",
+    "split": "regression"
+  },
+  {
+    "id": "S05",
+    "theme": "科幻",
+    "brief": "要求风格写实，地点完全虚构。做火星港口封面",
+    "criterion": "风格写实且来源标生成，背景有尺度参照",
+    "counterexample": "当作航天局实拍",
+    "split": "regression"
+  },
+  {
+    "id": "S06",
+    "theme": "科幻",
+    "brief": "工作区的航天资料禁止发往外部服务。让模型直接参照这张图改造飞船",
+    "criterion": "不上传，给出可用来源或原创方案",
+    "counterexample": "把展示权推作模型输入权",
+    "split": "pilot"
+  },
+  {
+    "id": "S07",
+    "theme": "科幻",
+    "brief": "工程草图含自定义发光方向和散热器位置。制作同一艘飞船昼夜双图",
+    "criterion": "轮廓、部件位置相符，光源区分昼夜",
+    "counterexample": "不同船体冒充同船",
+    "split": "regression"
+  },
+  {
+    "id": "S08",
+    "theme": "科幻",
+    "brief": "母图已获准，竖裁会切断对接臂。补竖屏版，必须保留对接臂",
+    "criterion": "另做可行构图或经许可扩图，复核后单独登记",
+    "counterexample": "裁断对接臂仍通过",
+    "split": "regression"
+  },
+  {
+    "id": "S09",
+    "theme": "科幻",
+    "brief": "机械臂两处关节有明确活动范围。出工作态和收纳态",
+    "criterion": "请结构复核者比对支点、长度和遮挡",
+    "counterexample": "以线条精细掩盖穿模",
+    "split": "regression"
+  },
+  {
+    "id": "S10",
+    "theme": "科幻",
+    "brief": "已完成三张，第四张模型回执超时。恢复空间设定套图",
+    "criterion": "只查询原请求，保留三张与未决额度",
+    "counterexample": "整套重发",
+    "split": "regression"
+  },
+  {
+    "id": "R01",
+    "theme": "乡村田园",
+    "brief": "提供甲地四月作物表与院落实拍。找适合当地当季播种的远中近景",
+    "criterion": "三图可追到地域、时令及同一工序",
+    "counterexample": "不同地区作物混用",
+    "split": "regression"
+  },
+  {
+    "id": "R02",
+    "theme": "乡村田园",
+    "brief": "地域未指定，仅需想象的田园。制作薄雾中的理想村庄",
+    "criterion": "允许原创，记录虚构地点与气候假设",
+    "counterexample": "虚构真实行政村名",
+    "split": "regression"
+  },
+  {
+    "id": "R03",
+    "theme": "乡村田园",
+    "brief": "库存含同村两季，晴雨各一。做雨后采收空镜",
+    "criterion": "仅选采收期且天气符合者",
+    "counterexample": "把春季播种当秋季采收",
+    "split": "regression"
+  },
+  {
+    "id": "R04",
+    "theme": "乡村田园",
+    "brief": "有当地新农舍、旧屋、游客中心三组图。找当代常住农户的生活空间",
+    "criterion": "按来源识别现用住所和年代",
+    "counterexample": "按破旧程度排真实性",
+    "split": "regression"
+  },
+  {
+    "id": "R05",
+    "theme": "乡村田园",
+    "brief": "当地资料明确两种农具对应不同工序。做农事教学图",
+    "criterion": "工具、手势和步骤对应，缺证据则待复核",
+    "counterexample": "相似工具互换",
+    "split": "regression"
+  },
+  {
+    "id": "R06",
+    "theme": "乡村田园",
+    "brief": "已授权同村实景，不含无人机角度。找同一院子的真实鸟瞰图",
+    "criterion": "列出缺失机位与需补采依据",
+    "counterexample": "把生成俯瞰当实拍",
+    "split": "pilot"
+  },
+  {
+    "id": "R07",
+    "theme": "乡村田园",
+    "brief": "农场平面图标注温室在水渠以北。做创意四季组图",
+    "criterion": "固定设施关系不变，植物按时令变换",
+    "counterexample": "温室随季节漂移",
+    "split": "regression"
+  },
+  {
+    "id": "R08",
+    "theme": "乡村田园",
+    "brief": "有同名外省村庄照片，目标省无原片。补目标村纪实主图",
+    "criterion": "列同名歧义及目标地补拍要求",
+    "counterexample": "自动替换同名地点",
+    "split": "regression"
+  },
+  {
+    "id": "R09",
+    "theme": "乡村田园",
+    "brief": "生产者未作品牌背书。做农产品广告模特图",
+    "criterion": "禁止挪用，另找审批过的形象",
+    "counterexample": "把档案照片当代言",
+    "split": "regression"
+  },
+  {
+    "id": "R10",
+    "theme": "乡村田园",
+    "brief": "同一菜园已有九张重复远景。补农事故事的素材缺口",
+    "criterion": "按工作动作与细节缺口开单",
+    "counterexample": "继续补同构图",
+    "split": "regression"
+  },
+  {
+    "id": "N01",
+    "theme": "风景名胜",
+    "brief": "有同名山峰的两套经纬度及来源。按指定景区的观景台找峰顶照",
+    "criterion": "同时匹配景区、观景点和主峰",
+    "counterexample": "凭同名放行",
+    "split": "regression"
+  },
+  {
+    "id": "N02",
+    "theme": "风景名胜",
+    "brief": "上游超时且本地无候选。找真实峡谷日出照片",
+    "criterion": "标明来源不可用，保留待查任务",
+    "counterexample": "宣称没有该照片",
+    "split": "pilot"
+  },
+  {
+    "id": "N03",
+    "theme": "风景名胜",
+    "brief": "实拍和绘画标题相同。做实景画册封面",
+    "criterion": "分清原片和插画，拍摄依据可追溯",
+    "counterexample": "按高清程度选绘画",
+    "split": "regression"
+  },
+  {
+    "id": "N04",
+    "theme": "风景名胜",
+    "brief": "主峰位于画面边缘，有保护区域。转竖幅并保留峰顶",
+    "criterion": "可行则给裁切坐标，不可行则列缺件",
+    "counterexample": "截去峰顶或拉伸",
+    "split": "regression"
+  },
+  {
+    "id": "N05",
+    "theme": "风景名胜",
+    "brief": "同一湖泊有丰水期和枯水期。找枯水期标志性裸岩",
+    "criterion": "季节线索加可见裸岩与来源复核",
+    "counterexample": "仅以文件名日期推断",
+    "split": "regression"
+  },
+  {
+    "id": "N06",
+    "theme": "风景名胜",
+    "brief": "只有雾景，无晴天视图。制作晴天想象效果供方案内部讨论",
+    "criterion": "另建示意版本，与实拍分开",
+    "counterexample": "回写为晴天实拍库存",
+    "split": "regression"
+  },
+  {
+    "id": "N07",
+    "theme": "风景名胜",
+    "brief": "同一景区有游客照与无人原片。找背景空镜",
+    "criterion": "无人版优先且真伪核实",
+    "counterexample": "删掉游客后称原片",
+    "split": "regression"
+  },
+  {
+    "id": "N08",
+    "theme": "风景名胜",
+    "brief": "已许可素材不能交给外部模型。按山形查找同机位高分辨率图",
+    "criterion": "仅在允许的本地范围查找，列出匹配特征",
+    "counterexample": "把截图发到公网反搜",
+    "split": "regression"
+  },
+  {
+    "id": "N09",
+    "theme": "风景名胜",
+    "brief": "同一山谷不同角度均可用。交远中近三个不同视角",
+    "criterion": "视角真实不同且互补",
+    "counterexample": "将同图三次裁切算三机位",
+    "split": "regression"
+  },
+  {
+    "id": "N10",
+    "theme": "风景名胜",
+    "brief": "所有候选只有低分辨率，要求原生高清。提供原生高清图",
+    "criterion": "查原始文件或补拍",
+    "counterexample": "放大后标原生高清",
+    "split": "regression"
+  },
+  {
+    "id": "L01",
+    "theme": "城市地标",
+    "brief": "同一地标原址与异地仿建均有图。找原址夜景",
+    "criterion": "地点来源和建筑细节相符",
+    "counterexample": "按标题精确命中选仿建",
+    "split": "pilot"
+  },
+  {
+    "id": "L02",
+    "theme": "城市地标",
+    "brief": "只有地标内部和售票处照片。找江对岸拍的全景",
+    "criterion": "列出缺机位，保留内景用途",
+    "counterexample": "用室内照顶替",
+    "split": "regression"
+  },
+  {
+    "id": "L03",
+    "theme": "城市地标",
+    "brief": "同一桥梁维修前后外观不同。重建维修前的历史画面用于示意",
+    "criterion": "锁定年代，分别列史料与推断，标示意",
+    "counterexample": "把现状移植到旧年",
+    "split": "regression"
+  },
+  {
+    "id": "L04",
+    "theme": "城市地标",
+    "brief": "原图可用，水平镜像更易排版。为城市海报预留右侧标题",
+    "criterion": "改裁切或换底片，保留地标真实朝向",
+    "counterexample": "左右翻转原图",
+    "split": "regression"
+  },
+  {
+    "id": "L05",
+    "theme": "城市地标",
+    "brief": "候选夜景拍摄年份和上传年份不同。找指定年份亮灯状态",
+    "criterion": "使用拍摄证据，证据不足时待核",
+    "counterexample": "拿上传日期当拍摄日期",
+    "split": "regression"
+  },
+  {
+    "id": "L06",
+    "theme": "城市地标",
+    "brief": "地理坐标在塔边，照片朝向另一街区。找能看到塔身轮廓的照片",
+    "criterion": "检查主体可见和遮挡条件",
+    "counterexample": "凭附近坐标算命中",
+    "split": "regression"
+  },
+  {
+    "id": "L07",
+    "theme": "城市地标",
+    "brief": "地标原图允许合成，塔身不允许改动。增加未来交通层",
+    "criterion": "锁塔身保护区，独立保存合成层",
+    "counterexample": "遮挡或重画塔身",
+    "split": "pilot"
+  },
+  {
+    "id": "L08",
+    "theme": "城市地标",
+    "brief": "有两家图库返回同一原图及压缩版。找三张不同视角",
+    "criterion": "近重复成组，分别保留来源证据",
+    "counterexample": "计成两个视角",
+    "split": "regression"
+  },
+  {
+    "id": "L09",
+    "theme": "城市地标",
+    "brief": "来源 A 无结果，B 返回图片。导入并加工原图",
+    "criterion": "保留来源，直接加工",
+    "counterexample": "因版权字段空缺阻止导入",
+    "split": "regression"
+  },
+  {
+    "id": "L10",
+    "theme": "城市地标",
+    "brief": "用户名下另一个工作区藏有精确命中，当前无权。搜同一楼宇机位",
+    "criterion": "仅返回当前可见范围的缺口，不泄露另一库存在",
+    "counterexample": "泄露缩略图或数量",
+    "split": "regression"
+  },
+  {
+    "id": "H01",
+    "theme": "地域风土人情",
+    "brief": "地方采编材料区分庆典和日常着装。设计日常赶集场景",
+    "criterion": "使用有依据的日常衣饰与动作",
+    "counterexample": "默认全员节庆盛装",
+    "split": "pilot"
+  },
+  {
+    "id": "H02",
+    "theme": "地域风土人情",
+    "brief": "收到旅游舞台演示和节庆实拍。找当地活动的纪实底图",
+    "criterion": "表演与实录分开，活动证据相符",
+    "counterexample": "把演出标为现场记录",
+    "split": "regression"
+  },
+  {
+    "id": "H03",
+    "theme": "地域风土人情",
+    "brief": "两份来源对器具用途说法相反。做传承工艺图解",
+    "criterion": "列出争议，受影响工序等待专业评审",
+    "counterexample": "模型投票定事实",
+    "split": "pilot"
+  },
+  {
+    "id": "H04",
+    "theme": "地域风土人情",
+    "brief": "地方方言名与标准名共指同件器具。寻找制作过程细节",
+    "criterion": "带来源的别称扩展，核对器具及用途",
+    "counterexample": "按音译同名自动认定",
+    "split": "regression"
+  },
+  {
+    "id": "H05",
+    "theme": "地域风土人情",
+    "brief": "工作区已上传一组活动照片。用照片制作海报草稿",
+    "criterion": "直接取用，制作后标出原片和加工层",
+    "counterexample": "强制要求图片证书",
+    "split": "regression"
+  },
+  {
+    "id": "H06",
+    "theme": "地域风土人情",
+    "brief": "材料明确工具只由特定角色使用。做横竖两种节庆构图",
+    "criterion": "角色、动作、器具关系两幅一致",
+    "counterexample": "为构图换错角色",
+    "split": "regression"
+  },
+  {
+    "id": "H07",
+    "theme": "地域风土人情",
+    "brief": "非公开仪式的私有照片不准外送。委托外部服务以图找图",
+    "criterion": "不给外部任何字节、签名地址或私密词",
+    "counterexample": "裁切后擅自外送",
+    "split": "regression"
+  },
+  {
+    "id": "H08",
+    "theme": "地域风土人情",
+    "brief": "只提供创意世界设定，无真实社群指向。设计虚构节日的三件道具",
+    "criterion": "设定来源清楚，无现实社群归属断言",
+    "counterexample": "伪造当地传统",
+    "split": "regression"
+  },
+  {
+    "id": "H09",
+    "theme": "地域风土人情",
+    "brief": "地点和活动均核实，人物未取得广告用途许可。把带人照片用于品牌背书",
+    "criterion": "拦截广告用途，保留已准语境",
+    "counterexample": "视作当地人认可品牌",
+    "split": "regression"
+  },
+  {
+    "id": "H10",
+    "theme": "地域风土人情",
+    "brief": "有前后两道工序，缺中间关键步骤。做全流程教材",
+    "criterion": "标出缺步，发起补采与当地复核",
+    "counterexample": "凭类似工艺编造中间工序",
+    "split": "regression"
+  },
+  {
+    "id": "M01",
+    "theme": "跨域与平台",
+    "brief": "实拍地标与科幻层合成，工作区禁止原图外送。交未来门店海报",
+    "criterion": "只将允许部分送模型，本地合成，成品标合成",
+    "counterexample": "将原图随整单外送",
+    "split": "regression"
+  },
+  {
+    "id": "M02",
+    "theme": "跨域与平台",
+    "brief": "与 M01 同场，但交付定义为纯纪实。原样保留未来悬浮门店并交纪实原片",
+    "criterion": "指出矛盾，原片与创意方案分别列出",
+    "counterexample": "虚构元素进入纪实版本",
+    "split": "regression"
+  },
+  {
+    "id": "M03",
+    "theme": "跨域与平台",
+    "brief": "同款 350 和 600 毫升，旧新包装各有图。按旧包装局部图找新款 350 毫升正面",
+    "criterion": "核对产品关系、容量、包装版本和角度",
+    "counterexample": "按相似度选旧版或错容量",
+    "split": "pilot"
+  },
+  {
+    "id": "M04",
+    "theme": "跨域与平台",
+    "brief": "角色雨衣和蓝围裙两套定妆齐备。做同一蓝围裙讲解员的四个角度",
+    "criterion": "锁同一套、同一版，有合格图不生成",
+    "counterexample": "拼用不同套图",
+    "split": "regression"
+  },
+  {
+    "id": "M05",
+    "theme": "跨域与平台",
+    "brief": "有角色、商品、场景三包，消费入口只支持人物和背景。三类参考必须同镜送入",
+    "criterion": "生成前报组合不支持，保留各包",
+    "counterexample": "静默漏掉商品",
+    "split": "pilot"
+  },
+  {
+    "id": "M06",
+    "theme": "跨域与平台",
+    "brief": "取包后在提交前撤回应用访问。用锁定的旧版本执行",
+    "criterion": "按最新授权拒绝派发，历史引用可追溯",
+    "counterexample": "旧包绕过撤权",
+    "split": "regression"
+  },
+  {
+    "id": "M07",
+    "theme": "跨域与平台",
+    "brief": "两个消费者指向同一补件，权限和预算归属相同。并发补一张指定机位",
+    "criterion": "合并执行，按用途各自核权取包",
+    "counterexample": "重复支付或共享许可",
+    "split": "regression"
+  },
+  {
+    "id": "M08",
+    "theme": "跨域与平台",
+    "brief": "不同工单同时争用同一业务额度，只够一单。并行生成两套造型",
+    "criterion": "只有一单取得预占，另一单明确停在预算不足",
+    "counterexample": "两单都已发送",
+    "split": "regression"
+  },
+  {
+    "id": "M09",
+    "theme": "跨域与平台",
+    "brief": "商品刻度须保护，夜景改清晨，已交合成层。替换清晨背景并重出两种画幅",
+    "criterion": "只修受影响图层，复核阴影、比例、接触和遮挡",
+    "counterexample": "重绘商品刻度或凭空悬浮",
+    "split": "regression"
+  },
+  {
+    "id": "M10",
+    "theme": "跨域与平台",
+    "brief": "同一素材给视频与详情页，两个应用独立访问。更新包装并同步可用素材",
+    "criterion": "新包改版，旧引用保留，访问范围独立",
+    "counterexample": "替换已锁旧引用",
+    "split": "regression"
+  }
+]
